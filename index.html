@@ -54,6 +54,7 @@ body{
 
     display:flex;
     flex-direction:column;
+
     gap:8px;
 
     position:relative;
@@ -75,7 +76,7 @@ body{
 }
 
 /* =========================================================
-   TITLE BLOCK
+   TITLE
 ========================================================= */
 
 .challenge-title{
@@ -131,7 +132,6 @@ body{
 
 .challenge-title-small{
     font-size:6px;
-
     font-weight:700;
 
     letter-spacing:1.8px;
@@ -148,7 +148,6 @@ body{
         sans-serif;
 
     font-size:14px;
-
     line-height:16px;
 
     letter-spacing:.4px;
@@ -163,7 +162,7 @@ body{
 }
 
 /* =========================================================
-   STATS BOX
+   STATS
 ========================================================= */
 
 .stats-box{
@@ -171,7 +170,9 @@ body{
     height:58px;
 
     display:grid;
-    grid-template-columns:repeat(3,1fr);
+
+    grid-template-columns:
+        repeat(3,1fr);
 
     padding:6px;
     gap:4px;
@@ -217,10 +218,6 @@ body{
         );
 }
 
-/* =========================================================
-   STAT MINI
-========================================================= */
-
 .stat-mini{
     position:relative;
 
@@ -250,6 +247,13 @@ body{
     letter-spacing:.7px;
 
     font-weight:700;
+
+    white-space:nowrap;
+}
+
+.stat-mini:first-child .stat-label{
+    font-size:4.5px;
+    letter-spacing:.1px;
 }
 
 .stat-value{
@@ -267,7 +271,7 @@ body{
 }
 
 /* =========================================================
-   FAIL DOTS
+   FAILED ATTEMPTS
 ========================================================= */
 
 .fail-dots{
@@ -275,7 +279,7 @@ body{
 
     justify-content:center;
 
-    gap:4px;
+    gap:3px;
 
     margin-top:5px;
 }
@@ -302,7 +306,7 @@ body{
 }
 
 /* =========================================================
-   CAROUSEL PANEL
+   CAROUSEL BACKGROUND
 ========================================================= */
 
 .carousel-panel{
@@ -312,6 +316,7 @@ body{
     position:relative;
 
     background:
+
         radial-gradient(
             circle at 50% 50%,
             rgba(255,140,26,.09),
@@ -399,7 +404,7 @@ body{
 }
 
 /* =========================================================
-   BASIC CARD
+   CARD
 ========================================================= */
 
 .card{
@@ -425,7 +430,6 @@ body{
         1px solid rgba(255,255,255,.08);
 
     opacity:0;
-
     visibility:hidden;
 
     transform:scale(.80);
@@ -445,6 +449,7 @@ body{
 
 /* =========================================================
    PREVIOUS
+   ПІДТЯГНУТА НА 14px ДО ЦЕНТРУ
 ========================================================= */
 
 .card.prev{
@@ -452,7 +457,9 @@ body{
 
     opacity:.76;
 
-    transform:scale(.89);
+    transform:
+        translateX(14px)
+        scale(.89);
 
     filter:none;
 
@@ -492,6 +499,7 @@ body{
     filter:none;
 
     background:
+
         radial-gradient(
             circle at 50% 55%,
             rgba(255,140,26,.14),
@@ -533,6 +541,7 @@ body{
 
 /* =========================================================
    NEXT
+   ПІДТЯГНУТА НА 14px ДО ЦЕНТРУ
 ========================================================= */
 
 .card.next{
@@ -540,7 +549,9 @@ body{
 
     opacity:.67;
 
-    transform:scale(.89);
+    transform:
+        translateX(-14px)
+        scale(.89);
 
     filter:none;
 
@@ -641,7 +652,7 @@ body{
 }
 
 /* =========================================================
-   STATE BADGE
+   STATE BADGES
 ========================================================= */
 
 .state-badge{
@@ -730,15 +741,20 @@ body{
 
 /* =========================================================
    BOTTOM SECTION
+   20% ВУЖЧЕ
 ========================================================= */
 
 .bottom-section{
+    width:80%;
+
     height:81px;
 
     flex-shrink:0;
 
     display:flex;
     flex-direction:column;
+
+    align-self:center;
 }
 
 /* =========================================================
@@ -785,8 +801,6 @@ body{
     box-shadow:
         0 9px 20px rgba(0,0,0,.28);
 }
-
-/* верхня помаранчева лінія */
 
 .player-block::before{
     content:"";
@@ -996,9 +1010,7 @@ body{
 
 <div class="widget" id="widget">
 
-    <!-- ===================================================
-         TOP
-    ==================================================== -->
+    <!-- TOP -->
 
     <div class="top-row">
 
@@ -1019,7 +1031,7 @@ body{
             <div class="stat-mini">
 
                 <div class="stat-label">
-                    ПРОМАХ
+                    НЕВДАЛА СПРОБА
                 </div>
 
                 <div class="fail-dots">
@@ -1032,6 +1044,11 @@ body{
                     <div
                         class="fail-dot"
                         id="fail2"
+                    ></div>
+
+                    <div
+                        class="fail-dot"
+                        id="fail3"
                     ></div>
 
                 </div>
@@ -1072,9 +1089,7 @@ body{
 
     </div>
 
-    <!-- ===================================================
-         CAROUSEL
-    ==================================================== -->
+    <!-- CAROUSEL -->
 
     <div class="carousel-panel">
 
@@ -1089,9 +1104,7 @@ body{
 
     </div>
 
-    <!-- ===================================================
-         PLAYERS
-    ==================================================== -->
+    <!-- PLAYERS -->
 
     <div class="bottom-section">
 
@@ -1158,10 +1171,11 @@ body{
 </div>
 
 <script>
+
 (function(){
 
 /* =========================================================
-   GOOGLE SHEETS
+   GOOGLE SHEET
 ========================================================= */
 
 const SHEET_ID =
@@ -1171,7 +1185,7 @@ const SHEET_GID =
     "506446790";
 
 /* =========================================================
-   10 СХОДИНОК: 6000 → 15000
+   10 СХОДИНОК
 ========================================================= */
 
 const TARGETS = [
@@ -1247,15 +1261,9 @@ function createCards(){
             card.dataset.level =
                 level;
 
-            /*
-                6000 = СХОДИНКА 1
-                7000 = СХОДИНКА 2
-                ...
-                15000 = СХОДИНКА 10
-            */
-
             const stepText =
-                "СХОДИНКА " + (level + 1);
+                "СХОДИНКА " +
+                (level + 1);
 
             card.innerHTML = `
 
@@ -1292,7 +1300,8 @@ function createCards(){
 }
 
 /* =========================================================
-   CALCULATE STATE
+   LOGIC
+   3 НЕВДАЛІ СПРОБИ = ВІДКАТ
 ========================================================= */
 
 function calculateState(data){
@@ -1306,9 +1315,7 @@ function calculateState(data){
         text:""
     };
 
-    for(
-        const battle of data
-    ){
+    for(const battle of data){
 
         if(finished){
             break;
@@ -1355,16 +1362,12 @@ function calculateState(data){
         }
 
         /* =================================================
-           FAIL
+           FAILED ATTEMPT
         ================================================= */
 
         else{
 
             fails++;
-
-            /*
-                Перший невдалий бій
-            */
 
             if(
                 fails === 1
@@ -1372,20 +1375,27 @@ function calculateState(data){
 
                 lastEvent = {
                     type:"fail",
-                    text:"✕ ПРОМАХ 1 / 2"
+                    text:"✕ НЕВДАЛА СПРОБА 1 / 3"
                 };
 
             }
 
-            /*
-                Другий невдалий бій
-            */
+            else if(
+                fails === 2
+            ){
+
+                lastEvent = {
+                    type:"fail",
+                    text:"✕ НЕВДАЛА СПРОБА 2 / 3"
+                };
+
+            }
+
+            /* =================================================
+               THIRD FAIL
+            ================================================= */
 
             else{
-
-                /*
-                    Відкат на одну сходинку
-                */
 
                 if(
                     level > 0
@@ -1395,29 +1405,19 @@ function calculateState(data){
 
                     lastEvent = {
                         type:"rollback",
-                        text:"▼ ВІДКАТ −1"
+                        text:"▼ 3 НЕВДАЛІ СПРОБИ · ВІДКАТ −1"
                     };
 
                 }
-
-                /*
-                    Нижче сходинки 1 / 6000
-                    не опускаємося
-                */
 
                 else{
 
                     lastEvent = {
                         type:"rollback",
-                        text:"✕ ЗАЛИШАЄМОСЬ НА 6K"
+                        text:"✕ 3 НЕВДАЛІ СПРОБИ · ЗАЛИШАЄМОСЬ НА 6K"
                     };
 
                 }
-
-                /*
-                    Після другого промаху
-                    лічильник починається заново
-                */
 
                 fails = 0;
 
@@ -1458,14 +1458,14 @@ function updateCarousel(state){
 
             const badge =
                 document.getElementById(
-                    "badge-" + index
+                    "badge-" +
+                    index
                 );
 
-            badge.textContent = "";
+            badge.textContent =
+                "";
 
-            /* =================================================
-               PREVIOUS
-            ================================================= */
+            /* PREVIOUS */
 
             if(
                 index ===
@@ -1481,9 +1481,7 @@ function updateCarousel(state){
 
             }
 
-            /* =================================================
-               CURRENT
-            ================================================= */
+            /* CURRENT */
 
             if(
                 index ===
@@ -1501,9 +1499,7 @@ function updateCarousel(state){
 
             }
 
-            /* =================================================
-               NEXT
-            ================================================= */
+            /* NEXT */
 
             if(
                 index ===
@@ -1536,23 +1532,36 @@ function updateCarousel(state){
 }
 
 /* =========================================================
-   FAILS
+   FAIL DOTS
 ========================================================= */
 
 function updateFails(fails){
 
     document
-        .getElementById("fail1")
+        .getElementById(
+            "fail1"
+        )
         .classList.toggle(
             "active",
             fails >= 1
         );
 
     document
-        .getElementById("fail2")
+        .getElementById(
+            "fail2"
+        )
         .classList.toggle(
             "active",
             fails >= 2
+        );
+
+    document
+        .getElementById(
+            "fail3"
+        )
+        .classList.toggle(
+            "active",
+            fails >= 3
         );
 
 }
@@ -1570,12 +1579,14 @@ function updateTop(data){
               ]
             : null;
 
-    document.getElementById(
-        "battleNo"
-    ).textContent =
-        last
-            ? last.battleNo
-            : 0;
+    document
+        .getElementById(
+            "battleNo"
+        )
+        .textContent =
+            last
+                ? last.battleNo
+                : 0;
 
     const wins =
         data.filter(
@@ -1615,17 +1626,26 @@ function updatePlayers(data){
 
     if(!data.length){
 
-        document.getElementById(
-            "saxon"
-        ).textContent = "0";
+        document
+            .getElementById(
+                "saxon"
+            )
+            .textContent =
+                "0";
 
-        document.getElementById(
-            "vipka"
-        ).textContent = "0";
+        document
+            .getElementById(
+                "vipka"
+            )
+            .textContent =
+                "0";
 
-        document.getElementById(
-            "yablochko"
-        ).textContent = "0";
+        document
+            .getElementById(
+                "yablochko"
+            )
+            .textContent =
+                "0";
 
         return;
 
@@ -1636,26 +1656,32 @@ function updatePlayers(data){
             data.length - 1
         ];
 
-    document.getElementById(
-        "saxon"
-    ).textContent =
-        formatNumber(
-            last.saxon
-        );
+    document
+        .getElementById(
+            "saxon"
+        )
+        .textContent =
+            formatNumber(
+                last.saxon
+            );
 
-    document.getElementById(
-        "vipka"
-    ).textContent =
-        formatNumber(
-            last.vipka
-        );
+    document
+        .getElementById(
+            "vipka"
+        )
+        .textContent =
+            formatNumber(
+                last.vipka
+            );
 
-    document.getElementById(
-        "yablochko"
-    ).textContent =
-        formatNumber(
-            last.yablochko
-        );
+    document
+        .getElementById(
+            "yablochko"
+        )
+        .textContent =
+            formatNumber(
+                last.yablochko
+            );
 
 }
 
@@ -1709,7 +1735,7 @@ function showEvent(event){
 }
 
 /* =========================================================
-   LOAD GOOGLE SHEET
+   GOOGLE SHEETS
 ========================================================= */
 
 async function loadData(){
@@ -1766,62 +1792,63 @@ async function loadData(){
             );
 
         const rows =
-            json.table.rows || [];
+            json.table.rows ||
+            [];
 
         /*
-            GOOGLE SHEET:
-
             A = № бою
-            E = Saxon
-            F = Vipka
-            G = Yablochko
-            K = загальний дамаг
-            L = перемога 1/0
+            E = SAXON
+            F = VIPKA
+            G = YABLOCHKO
+            K = ЗАГАЛЬНИЙ DAMAGE
+            L = ПЕРЕМОГА 1/0
         */
 
         const data =
             rows
 
-            .map(row=>{
+            .map(
+                row=>{
 
-                const c =
-                    row.c || [];
+                    const c =
+                        row.c || [];
 
-                return{
+                    return{
 
-                    battleNo:
-                        Number(
-                            c[0]?.v ?? 0
-                        ),
+                        battleNo:
+                            Number(
+                                c[0]?.v ?? 0
+                            ),
 
-                    saxon:
-                        Number(
-                            c[4]?.v ?? 0
-                        ),
+                        saxon:
+                            Number(
+                                c[4]?.v ?? 0
+                            ),
 
-                    vipka:
-                        Number(
-                            c[5]?.v ?? 0
-                        ),
+                        vipka:
+                            Number(
+                                c[5]?.v ?? 0
+                            ),
 
-                    yablochko:
-                        Number(
-                            c[6]?.v ?? 0
-                        ),
+                        yablochko:
+                            Number(
+                                c[6]?.v ?? 0
+                            ),
 
-                    totalDamage:
-                        Number(
-                            c[10]?.v ?? 0
-                        ),
+                        totalDamage:
+                            Number(
+                                c[10]?.v ?? 0
+                            ),
 
-                    win:
-                        Number(
-                            c[11]?.v ?? 0
-                        )
+                        win:
+                            Number(
+                                c[11]?.v ?? 0
+                            )
 
-                };
+                    };
 
-            })
+                }
+            )
 
             .filter(
                 battle =>
@@ -1856,7 +1883,7 @@ async function loadData(){
         );
 
         /* =================================================
-           NEW BATTLE DETECTION
+           NEW BATTLE
         ================================================= */
 
         if(
@@ -1895,7 +1922,8 @@ async function loadData(){
 
         }
 
-        firstLoad = false;
+        firstLoad =
+            false;
 
     }
 
@@ -1924,6 +1952,7 @@ setInterval(
 );
 
 })();
+
 </script>
 
 </body>
